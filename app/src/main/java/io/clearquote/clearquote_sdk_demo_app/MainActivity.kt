@@ -254,6 +254,34 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            // Download inspection configuration before start inspection
+            binding.btnDownloadConfigData.visibility = View.VISIBLE
+            binding.btnDownloadConfigData.setOnClickListener {
+                if (cqSDKInitializer.isCQSDKInitialized()) {
+                    cqSDKInitializer.downloadConfigData(
+                        clientAttrs = clientAttrsFromInput(),
+                        activity = this,
+                        completion = { success, message, code ->
+                            if (success) {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Config download complete. message= $message, code= $code",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            } else {
+                                showErrorDialog(message = "message= $message, code= $code")
+                            }
+                        }
+                    )
+                }
+            }
+
+            // Offline quotes are optional, so Home opens only from here
+            binding.btnOpenHomeScreen.visibility = View.VISIBLE
+            binding.btnOpenHomeScreen.setOnClickListener {
+                startActivity(Intent(this, HomeActivity::class.java))
+            }
+
             // Show resume inspection Button
             binding.btnResumeInspection.visibility = View.VISIBLE
             binding.btnResumeInspection.setOnClickListener {
@@ -602,6 +630,14 @@ class MainActivity : AppCompatActivity() {
             binding.btnStartInspection.visibility = View.GONE
             binding.btnStartInspection.setOnClickListener(null)
 
+            // Hide download config data
+            binding.btnDownloadConfigData.visibility = View.GONE
+            binding.btnDownloadConfigData.setOnClickListener(null)
+
+            // Hide open home screen
+            binding.btnOpenHomeScreen.visibility = View.GONE
+            binding.btnOpenHomeScreen.setOnClickListener(null)
+
             // Hide start inspection with offline mode selection is upto the user
             binding.btnStartInspectionOfflineModeSelectionIsUpToTheUser.visibility = View.GONE
             binding.btnStartInspectionOfflineModeSelectionIsUpToTheUser.setOnClickListener(null)
@@ -733,6 +769,19 @@ class MainActivity : AppCompatActivity() {
 
         // Set up app name
         binding.tvAppName.text = getString(R.string.app_name)
+    }
+
+    private fun clientAttrsFromInput(): ClientAttrs {
+        return ClientAttrs(
+            userName = binding.etUserName.text.toString().trim(),
+            dealer = binding.etDealer.text.toString().trim(),
+            dealerIdentifier = binding.etDealerIdentifier.text.toString().trim(),
+            client_unique_id = binding.etClientUniqueId.text.toString().trim(),
+            stage_info = binding.etStageInfo.text.toString().trim(),
+            organisationId = binding.etOrganisationId.text.toString().trim().ifBlank { null },
+            sourceAppName = binding.etSourceAppName.text.toString().trim().ifBlank { null },
+            repairOrderID = binding.etRepairOrderId.text.toString().trim().ifBlank { null }
+        )
     }
 
     private fun showErrorDialog(message: String) {

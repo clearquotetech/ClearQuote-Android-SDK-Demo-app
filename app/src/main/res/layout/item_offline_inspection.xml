@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/primary_color"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            style="@style/cq_sdk_h6_headline"
+            android:text="Upload due" />
+
+        <TextView
+            android:id="@+id/tvRegistration"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="8dp"
+            android:text="Registration:" />
+
+        <TextView
+            android:id="@+id/tvVin"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="4dp"
+            android:text="VIN:" />
+
+        <TextView
+            android:id="@+id/tvMakeModel"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="4dp"
+            android:text="Make and model:" />
+
+        <TextView
+            android:id="@+id/tvCreatedOn"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="4dp"
+            android:text="Created:" />
+
+        <TextView
+            android:id="@+id/tvCustomer"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="4dp"
+            android:text="Customer:" />
+
+        <TextView
+            android:id="@+id/tvFleetImageType"
+            style="@style/cq_sdk_c1_caption"
+            android:layout_marginTop="4dp"
+            android:text="Fleet image type:" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

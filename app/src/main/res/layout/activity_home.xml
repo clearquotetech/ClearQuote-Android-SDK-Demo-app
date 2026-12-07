@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    tools:context=".HomeActivity">
+
+    <Button
+        android:id="@+id/btnBack"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:text="Back"
+        android:textAllCaps="false" />
+
+    <TextView
+        android:id="@+id/tvHomeTitle"
+        style="@style/cq_sdk_h5_headline"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center"
+        android:text="Home Screen Offline Quotes Demo" />
+
+    <TextView
+        android:id="@+id/tvUploadDue"
+        style="@style/cq_sdk_h6_headline"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Upload due (0)" />
+
+    <TextView
+        android:id="@+id/tvNoOfflineQuotes"
+        style="@style/cq_sdk_c1_caption"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="No offline quotes"
+        android:visibility="gone" />
+
+    <!-- Next card peeks in from the right -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvOfflineInspections"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:visibility="gone"
+        tools:listitem="@layout/item_offline_inspection" />
+
+    <Button
+        android:id="@+id/btnManualSync"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Manual Sync"
+        android:textAllCaps="false" />
+</LinearLayout>

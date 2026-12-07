@@ -582,6 +582,24 @@
             android:layout_marginTop="10dp"
             android:text="Start Inspection" />
 
+        <!--Download inspection config after SDK init, before start inspection-->
+        <Button
+            android:id="@+id/btnDownloadConfigData"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAllCaps="false"
+            android:layout_marginTop="10dp"
+            android:text="Download config data" />
+
+        <!--Open the offline quotes demo when the user wants to check pending uploads-->
+        <Button
+            android:id="@+id/btnOpenHomeScreen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAllCaps="false"
+            android:layout_marginTop="10dp"
+            android:text="Open Home Screen" />
+
         <!--Start inspection with offline mode selection-->
         <Button
             android:id="@+id/btnStartInspectionOfflineModeSelectionIsUpToTheUser"
