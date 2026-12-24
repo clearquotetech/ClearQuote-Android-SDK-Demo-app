@@ -53,7 +53,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
-        isCoreLibraryDesugaringEnabled = true
     }
 }
 
@@ -102,7 +101,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
 
     implementation("androidx.recyclerview:recyclerview:1.4.0")
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     // Maven local
     implementation("io.clearquote.assessment.cq_sdk:cq-android-sdk:3.1.9@aar") { isTransitive = true }
