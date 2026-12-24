@@ -1,19 +1,20 @@
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
 }
 
 android {
     namespace = "io.clearquote.clearquote_sdk_demo_app"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "io.clearquote.clearquote_sdk_demo_app"
         minSdk = 26
-        targetSdk = 37
-        versionCode = 43
-        versionName = "4.23"
+        targetSdk = 34
+        versionCode = 41
+        versionName = "4.21"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -53,7 +54,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
-        isCoreLibraryDesugaringEnabled = true
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
     }
 }
 
@@ -101,11 +105,8 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material:material-icons-core")
 
-    implementation("androidx.recyclerview:recyclerview:1.4.0")
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
-
     // Maven local
-    implementation("io.clearquote.assessment.cq_sdk:cq-android-sdk:3.1.9@aar") { isTransitive = true }
+    implementation("io.clearquote.assessment.cq_sdk:cq-android-sdk:3.1.8@aar") { isTransitive = true }
 
     // Leak canary
     // debugImplementation ("com.squareup.leakcanary:leakcanary-android:2.14")
